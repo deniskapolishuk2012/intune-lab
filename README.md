@@ -90,7 +90,7 @@ Priority 4 → Default fallback     standard_user if nothing matched
 
 **1. Clone the repository**
 ```bash
-git clone https://github.com/yourusername/intune-lab.git
+git clone https://github.com/deniskapolishuk2012/intune-lab.git
 cd intune-lab
 ```
 
@@ -133,14 +133,15 @@ intune_lab/
 ├── users/
 │   ├── create_user.py
 │   ├── create_group.py
-│   ├── create_device_group.py
 │   ├── create_dynamic_user_group.py         # Requires Entra P1
-│   ├── create_dynamic_device_group.py       # Requires Entra P1
 │   ├── assign_license.py
 │   ├── create_tap.py                        # Temporary Access Pass
 │   ├── list_tap.py
 │   └── delete_tap.py
 ├── devices/
+│   ├── create_device_group.py
+│   ├── add_devices_to_group.py
+│   ├── create_dynamic_device_group.py   # Requires Entra P1
 │   ├── list_devices.py
 │   ├── device_details.py
 │   ├── device_sync.py
@@ -168,7 +169,6 @@ intune_lab/
 │   ├── upload_autopilot_device.py
 │   ├── list_autopilot_devices.py
 │   ├── create_deployment_profile.py
-│   └── assign_deployment_profile.py
 ├── mobile/
 │   ├── compliance/
 │   │   ├── create_ios_compliance.py
@@ -208,9 +208,7 @@ intune_lab/
 |---|---|
 | `create_user.py` | Create Azure AD user interactively |
 | `create_group.py` | Security group with optional members |
-| `create_device_group.py` | Device group — add computers by name |
 | `create_dynamic_user_group.py` | Dynamic group by jobTitle, department, license |
-| `create_dynamic_device_group.py` | Dynamic device group by OS, name prefix, Autopilot profile |
 | `assign_license.py` | Assign Intune/M365 license — auto-fetches available SKUs |
 | `create_tap.py` | Create Temporary Access Pass for onboarding or MFA recovery |
 | `list_tap.py` | List active TAPs for a user |
@@ -220,6 +218,9 @@ intune_lab/
 
 | Script | Description |
 |---|---|
+| `create_device_group.py` | Device group: add computers by name |
+| `add_devices_to_group.py` | Add devices to an existing group |
+| `create_dynamic_device_group.py` | Dynamic device group by OS, name prefix, Autopilot profile |
 | `list_devices.py` | All Intune managed devices with compliance state |
 | `device_details.py` | Owner, OS, compliance, last sync, BitLocker state |
 | `device_sync.py` | Force immediate check-in with Intune |
@@ -234,7 +235,7 @@ intune_lab/
 | `create_high_security_compliance.py` | Win11 24H2 only, Low risk score, 12-char password, 5 min lock |
 | `create_defender_antivirus.py` | Real-time, cloud High, PUA block, behavior monitoring |
 | `create_firewall.py` | All profiles ON, block inbound by default |
-| `create_asr_rules.py` | Block LSASS, Office child processes, email executables, obfuscated scripts |
+| `create_asr_rules.py` | Block credential theft from LSASS and Office child processes |
 | `create_bitlocker.py` | XTS-AES-128 + TPM + recovery key escrow to Azure AD |
 | `create_update_ring.py` | Pilot / Standard / Broad rings with configurable deferral |
 | `create_device_restrictions.py` | Block USB, camera, Bluetooth, screenshots, Store |
@@ -260,7 +261,6 @@ intune_lab/
 | `upload_autopilot_device.py` | Upload device via hardware hash CSV from `Get-WindowsAutopilotInfo` |
 | `list_autopilot_devices.py` | List registered Autopilot devices with profile status |
 | `create_deployment_profile.py` | OOBE profile — hide EULA, privacy screens, set user type |
-| `assign_deployment_profile.py` | Assign deployment profile to Azure AD group |
 
 ### 📊 Reporting
 
@@ -376,7 +376,6 @@ python users/delete_tap.py      # Revoke TAP
 Specializing in Microsoft Security Stack
 Certifications: AZ-500, AZ-104 | Preparing: SC-200
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-blue)](https://linkedin.com/in/yourprofile)
 
 ---
 
